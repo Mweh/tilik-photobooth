@@ -134,4 +134,15 @@ $('full').onclick = async () => {
     else await document.documentElement.requestFullscreen();
   } catch { $('hint').textContent = 'Gunakan tombol hijau jendela Mac untuk layar penuh.'; }
 };
+function setExpanded(enabled) {
+  document.querySelector('main').classList.toggle('expanded', enabled);
+  $('expand').setAttribute('aria-pressed', String(enabled));
+  $('expand').textContent = enabled ? 'Ukuran standar' : 'Perbesar foto';
+}
+$('expand').onclick = () => {
+  const enabled = $('expand').getAttribute('aria-pressed') !== 'true';
+  setExpanded(enabled);
+  localStorage.setItem('tilikExpandedPreview', String(enabled));
+};
+setExpanded(localStorage.getItem('tilikExpandedPreview') === 'true');
 initialize();

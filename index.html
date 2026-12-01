@@ -1,5 +1,22 @@
 <!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tilik · Showcase Photobooth</title><style>
 *{box-sizing:border-box}body{margin:0;background:#080e1a;color:#f6f9ff;font:16px Inter,-apple-system,BlinkMacSystemFont,sans-serif}main{max-width:1180px;margin:auto;padding:24px}header,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #293448;padding-bottom:14px}header img{width:40px;border-radius:10px}header strong{font-size:22px;margin-right:auto}section{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(225px,1fr);gap:32px;align-items:center;margin-top:24px}canvas{width:100%;border-radius:18px;background:#182537}aside{min-width:0}h1{font-size:clamp(30px,4vw,54px);line-height:1.04;margin:0 0 15px}p{line-height:1.5;color:#c2d2e3}button,a.button,label{font:inherit;border:1px solid #53637b;border-radius:12px;background:#142235;color:white;padding:11px 15px;cursor:pointer;text-decoration:none}button.primary{background:#46beff;color:#071b30;border:0;font-weight:700}button:disabled{opacity:.6}label:focus-within{outline:2px solid white}label input{width:1px;opacity:0}.actions{margin-top:18px}#qr img{width:160px;height:160px;image-rendering:pixelated}#qr{margin-top:16px}[hidden]{display:none!important}@media(max-width:760px){section{grid-template-columns:1fr;gap:18px}main{padding:16px}}
-</style><main><header><img src="./logo.png" alt=""><strong>TILIK</strong><label>Ganti frame PNG<input id="upload" type="file" accept="image/png"></label><button id="full">Layar penuh</button></header>
+
+/* Fit the complete 3:2 photo within four fifths of the viewport. */
+main.expanded { max-width: none; }
+.expanded section {
+  grid-template-columns: auto minmax(200px, 300px);
+  justify-content: center;
+  gap: clamp(16px, 2vw, 40px);
+}
+.expanded canvas {
+  width: min(80vw, 120dvh, calc(100vw - 390px));
+  height: auto;
+}
+@media (max-width: 900px), (orientation: portrait) {
+  .expanded section { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .expanded canvas { width: min(100%, 120dvh); }
+  .expanded aside { width: 100%; }
+}
+</style><main><header><img src="./logo.png" alt=""><strong>TILIK</strong><label>Ganti frame PNG<input id="upload" type="file" accept="image/png"></label><button id="expand" aria-controls="photo" aria-pressed="false">Perbesar foto</button><button id="full">Layar penuh</button></header>
 <section><canvas id="photo" width="1800" height="1200" aria-label="Pratinjau foto berbingkai Tilik"></canvas><aside><h1 id="title">Foto bareng Tilik</h1><p id="hint" role="status">Aktifkan kamera perangkat untuk memulai.</p><div id="qr"></div><div class="actions"><button class="primary" id="action">Aktifkan kamera</button><a class="button" id="save" download="Tilik-Showcase.jpg" hidden>Unduh foto</a></div></aside></section><video hidden playsinline muted autoplay></video><footer style="margin-top:26px"><a style="color:#9fdcff" href="./Tilik-Photobooth.zip" download>Paket MacBook untuk booth dengan QR pengambilan foto</a></footer></main><script src="./qrcode.js"></script><script src="./booth.js"></script></html>
